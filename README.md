@@ -15,6 +15,10 @@ An offline Ludo game for Android 8.0 and newer. It has no ads, accounts, purchas
 
 ## Install
 
+Download the APK from [Releases](https://github.com/Sqube-Groups/ludo/releases/latest), open it on an Android 8.0 or newer phone, and allow installing from that source when asked.
+
+Or, after building it yourself:
+
 ```sh
 adb install -r Ludo.apk
 ```
@@ -42,3 +46,9 @@ This runs the rules tests, then writes a signed `Ludo.apk`. The signing key is c
 | `make_sounds.py` | Generates the sound effects |
 
 The font is Baloo 2, under the SIL Open Font License (`assets/baloo2-OFL.txt`).
+
+## Credits
+
+Developed by [Sqube Groups](https://github.com/Sqube-Groups).
+
+Contributor: Shreenidhi H D ([@ShreenidhiHD](https://github.com/ShreenidhiHD))

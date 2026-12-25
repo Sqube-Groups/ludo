@@ -177,9 +177,9 @@ public final class MainActivity extends Activity {
         int[][] places = {{4, 24, -1, 53}, {9, 30, -1, -1}, {3, 19, 56, -1}, {12, -1, 45, -1}};
         for (int i = 0; i < 4; i++) scene.pos[i] = places[i];
         board.sync(scene);
-        // Everything else on this page needs about 440dp of height.
+        // Everything else on this page needs about 500dp of height.
         int side = Math.max(dp(190), Math.min(getResources().getDisplayMetrics().widthPixels - dp(32),
-            getResources().getDisplayMetrics().heightPixels - dp(470)));
+            getResources().getDisplayMetrics().heightPixels - dp(530)));
         side = Math.min(side, dp(440));
         LinearLayout.LayoutParams at = new LinearLayout.LayoutParams(side, side);
         at.setMargins(0, dp(8), 0, dp(28));
@@ -194,8 +194,19 @@ public final class MainActivity extends Activity {
         links.addView(link("How to play", this::showRules), Ui.share(1));
         links.addView(link("Settings", this::showSettings), Ui.share(1));
         c.addView(links, Ui.wide(this, 12));
+        credits(c, "Developed by Sqube Groups", "Contributor: Shreenidhi H D");
         c.addView(Ui.space(this, 1));
         show(page(c), true);
+    }
+
+    /** Who made the game, shown at the bottom of the home page. */
+    private void credits(LinearLayout c, String developer, String contributor) {
+        TextView made = Ui.text(this, developer, 15, Ui.GOLD, true);
+        made.setGravity(Gravity.CENTER);
+        c.addView(made, Ui.wide(this, 8));
+        TextView by = Ui.text(this, contributor, 14, Ui.SOFT, false);
+        by.setGravity(Gravity.CENTER);
+        c.addView(by, Ui.wide(this, 0));
     }
 
     private TextView link(String label, Runnable action) {
