@@ -8,7 +8,7 @@
 
     Classic Ludo against the computer or with friends on one phone. No ads.
 
-**Full description** (761 of 4000)
+**Full description** (672 of 4000)
 
 ```
 Classic Ludo that works without internet.
@@ -23,7 +23,7 @@ RULES
 Roll a 6 to come out. Land on a rival to send it back. Stars are safe. You roll again after a 6, a capture or getting home. Three sixes in a row lose the turn. The first to bring all four home wins.
 
 FREE
-No ads, no account, no tracking. There is no money or betting in the game. The full game is free. If you enjoy it, you can make an optional one-time payment to support Sqube. It only adds a small star on the home page.
+No ads, no account, no tracking. There is no money or betting in the game. The full game is free, and it asks for no permissions.
 ```
 
 | Field | Value |
@@ -37,7 +37,7 @@ No ads, no account, no tracking. There is no money or betting in the game. The f
 | Privacy policy | https://sqube.in/privacy/ludo/ |
 | Countries | start with India, then add others |
 | Language of the listing | English (India) |
-| Price | Free, with in-app purchases |
+| Price | Free |
 | External marketing | your choice |
 
 hello@sqube.in is on the Sqube website, but the domain had no mail server on 26 December 2026. Set up mail and send a test message first, or use another address.

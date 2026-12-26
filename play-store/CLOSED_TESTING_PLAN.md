@@ -25,7 +25,6 @@ Invite 15 to 20 people, so that you still have 12 if some leave. Use real people
 6. Take a phone call during a game
 7. Play in airplane mode
 8. Try a very small and a very large phone
-9. Open the support page. Licence testers can try a payment; it costs nothing.
 
 ## Feedback form
 

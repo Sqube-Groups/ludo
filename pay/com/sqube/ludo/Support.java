@@ -43,6 +43,7 @@ import java.util.concurrent.Executor;
  * and the app works the same without them. The same file is used in every Sqube app.
  */
 final class Support implements PurchasesUpdatedListener {
+    static final boolean ON = true;
     static final List<String> IDS = List.of("support_small", "support_medium", "support_large", "support_max");
 
     enum State { LOADING, READY, UNAVAILABLE }

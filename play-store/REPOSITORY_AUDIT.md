@@ -13,23 +13,22 @@
 | Shrinking (R8) | off | on |
 
 - **Features:** 1 to 3 computer players, 2 to 4 people on one phone, saved game
-- **Background work:** None of its own. The Billing Library brings a small job for its technical logs.
+- **Background work:** None
 - **Storage:** App-private settings, player names and the saved game. Excluded from backup.
 - **Sign-in, server of our own, ads, analytics:** none
-- **Libraries:** Google Billing 9.2.1. No other libraries.
+- **Libraries:** none
 
 ## Permissions
 
 | Permission | Why |
 |---|---|
-| BILLING | optional support page |
-| INTERNET, ACCESS_NETWORK_STATE | added by Google's Billing Library; the game itself never uses them |
+| None | the game asks for nothing |
 
 ## Online services
 
 | Service | For | What it receives |
 |---|---|---|
-| Google Play Billing | optional support page | payment, handled by Google; its technical logs go to Google |
+| None | - | the game has no internet permission |
 
 ## Problems found and fixed
 
@@ -37,10 +36,9 @@
 |---|---|---|
 | On Android 16 the Back button would have closed the game from every page | High | Back handling for Android 13 and later |
 | Targeted Android 15 | High | Targets Android 16 (API 36) |
-| Its own build script could not make an app bundle or include Google Billing | High | Gradle build around the same source folders; the old script is replaced by release.py |
+| Its own build script could not make an app bundle | High | Gradle build around the same source folders; the old script is replaced by release.py |
 | Code was not shrunk or checked by lint | Low | R8 and lint are on |
 | No privacy text in the app | High | In Settings |
-| README said "no permissions" and "no purchases" | Medium | Corrected |
 
 ## Left as it is
 

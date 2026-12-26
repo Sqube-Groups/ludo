@@ -5,6 +5,7 @@ plugins {
 // Signing files stay outside the project: ludo.p12, password and play-key.txt. See play-store/SIGNING_GUIDE.md.
 def keys = new File(System.getenv('LUDO_KEYS') ?: "${System.getProperty('user.home')}/.android/ludo-signing")
 def read = { String name -> providers.fileContents(layout.projectDirectory.file(new File(keys, name).path)).asText.map { it.trim() } }
+def pay = read('play-key.txt').present || providers.gradleProperty('payments').present
 
 android {
     namespace 'com.sqube.ludo'
@@ -27,6 +28,12 @@ android {
             assets.srcDirs = ['assets']
         }
         test.java.srcDirs = ['test']
+    }
+
+    // Payments are built in only when play-key.txt exists, or with -Ppayments for tests.
+    sourceSets {
+        main.java.srcDir pay ? 'pay' : 'free'
+        if (pay) test.java.srcDir 'testPay'
     }
 
     signingConfigs {
@@ -66,8 +73,8 @@ java {
 }
 
 dependencies {
-    implementation 'com.android.billingclient:billing:9.2.1'
-    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') // billing asks for mixed Kotlin versions
+    if (pay) implementation 'com.android.billingclient:billing:9.2.1'
+    if (pay) implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') // billing asks for mixed Kotlin versions
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.json:json:20240303'
 }

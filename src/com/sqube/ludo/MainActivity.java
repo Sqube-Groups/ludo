@@ -488,7 +488,7 @@ public final class MainActivity extends Activity {
         b.addView(toggle("Fast animations", store.fast, v -> store.fast = v));
         b.addView(toggle("Move automatically when there is one choice", store.autoMove, v -> store.autoMove = v));
         if (table == null) { // these leave the page, so not in the middle of a game
-            b.addView(leave(words("support"), this::showSupport), Ui.wide(this, 10));
+            if (Support.ON) b.addView(leave(words("support"), this::showSupport), Ui.wide(this, 10));
             b.addView(leave(words("privacy"), this::showPrivacy), Ui.wide(this, 10));
         }
         open("Settings", b, "Done");

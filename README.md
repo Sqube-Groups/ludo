@@ -1,6 +1,6 @@
 # Ludo
 
-An offline Ludo game for Android 8.0 and newer. It has no ads, accounts or tracking. Optional support payments go through Google Play. They unlock nothing except a small star on the home page.
+An offline Ludo game for Android 8.0 and newer. It has no ads, accounts or tracking. It asks for no permissions and uses no libraries from others.
 
 - **Play vs computer:** 1 to 3 computer players at Easy, Normal or Hard.
 - **Play with friends:** 2 to 4 people sharing one phone.
@@ -8,7 +8,7 @@ An offline Ludo game for Android 8.0 and newer. It has no ads, accounts or track
 
 ## Privacy and security
 
-- The game never asks for a permission and works offline. Google's payment library adds the billing and internet permissions; the app contacts Google Play only for the support page and to finish a support payment.
+- The app requests no Android permissions. Without the internet permission, Android blocks it from using the network.
 - Settings, names and the saved game stay in the app's private storage and are excluded from backups.
 - A saved game is checked in full when loaded. A damaged or edited save is ignored.
 - Dice use `SecureRandom`. The same roll code serves people and the computer, and each roll is saved before it is shown, so closing the app cannot undo it.
@@ -45,7 +45,7 @@ The signing key and its password stay outside the project, in `~/.android/ludo-s
 | `BoardView.java`, `DiceView.java`, `SeatView.java` | Board, dice and player corners: drawing, animation and touch |
 | `Backdrop.java`, `ConfettiView.java` | Background and winner effects |
 | `MainActivity.java` | Home, setup, results, settings and rules |
-| `Support.java`, `SupportScreen.java` | Optional support payment through Google Play |
+| `pay`, `free`, `SupportScreen.java` | Optional support payment through Google Play. Off in this version, see `play-store/SUPPORT_PAYMENTS.md` |
 | `make_sounds.py` | Generates the sound effects |
 
 The font is Baloo 2, under the SIL Open Font License (`assets/baloo2-OFL.txt`).

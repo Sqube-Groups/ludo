@@ -85,6 +85,8 @@ def verify():
     signer = out(TOOLS / "apksigner", "verify", "--print-certs", "-v", apk)
     check("CN=Android Debug" not in signer and "v2 scheme (APK Signature Scheme v2): true" in signer, "APK is signed with a real key")
     print("        certificate SHA-256", re.search(r"certificate SHA-256 digest: (\w+)", signer)[1])
+    pays = (Path(os.environ.get(re.search(r"getenv\('(\w+)'\)", (APP / "build.gradle").read_text())[1], Path.home() / ".android" / (re.search(r"\.android/([\w-]+)", (APP / "build.gradle").read_text())[1]))) / "play-key.txt").exists()
+    check(("com.android.vending.BILLING" in badge) == pays, "payments are " + ("on" if pays else "off: no payment permission"))
     print("        permissions", ", ".join(sorted(p.split(".")[-1] for p in re.findall(r"uses-permission: name='([^']+)'", badge))))
     check(subprocess.run([TOOLS / "zipalign", "-c", "-P", "16", "4", apk], capture_output=True).returncode == 0, "APK is aligned for 16 KB pages")
     with zipfile.ZipFile(apk) as z:
@@ -126,6 +128,9 @@ def known_holes():
     for group, lib, asked, got in re.findall(r"--- ([\w.-]+):([\w.-]+):?([\w.-]*)(?: -> (?:[\w.-]+:[\w.-]+:)?([\w.-]+))?", listed):
         libs.add((f"{group}:{lib}", got or asked))
     libs = sorted(l for l in libs if l[1])
+    if not libs:
+        check(True, "no libraries from others")
+        return
     query = {"queries": [{"package": {"ecosystem": "Maven", "name": n}, "version": v} for n, v in libs]}
     try:
         ask = urllib.request.Request("https://api.osv.dev/v1/querybatch", json.dumps(query).encode(), {"Content-Type": "application/json"})

@@ -11,7 +11,7 @@ Start with [RELEASE_READINESS_REPORT.md](RELEASE_READINESS_REPORT.md).
 | DATA_SAFETY_DECLARATION.md | answers for the Data safety form |
 | PLAY_CONSOLE_DECLARATIONS.md | answers for the other forms |
 | STORE_LISTING.md, RELEASE_NOTES.md | texts to paste |
-| SUPPORT_PAYMENTS.md | setting up and testing the optional payments |
+| SUPPORT_PAYMENTS.md | for later: turning on optional payments |
 | SIGNING_GUIDE.md, BUILD_GUIDE.md | keys and building |
 | TEST_REPORT.md | what was tested, with results |
 | CLOSED_TESTING_PLAN.md, TESTER_INVITATION.md | the 14-day test |
