@@ -1,10 +1,9 @@
-<!-- No permissions are requested. Without INTERNET, Android itself blocks all network access. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.ludo.offline" android:versionCode="5" android:versionName="1.4">
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
+<!-- The game asks for nothing itself. Google Play Billing adds BILLING, INTERNET and ACCESS_NETWORK_STATE for the optional support page. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:label="Ludo" android:icon="@mipmap/icon" android:theme="@style/App"
         android:allowBackup="false" android:dataExtractionRules="@xml/no_backup"
-        android:usesCleartextTraffic="false" android:appCategory="game">
+        android:usesCleartextTraffic="false" android:appCategory="game"
+        android:enableOnBackInvokedCallback="true">
         <activity android:name=".MainActivity" android:exported="true"
             android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale">

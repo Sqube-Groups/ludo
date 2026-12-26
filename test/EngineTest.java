@@ -1,4 +1,4 @@
-package app.ludo.offline;
+package com.sqube.ludo;
 
 import java.util.Random;
 
@@ -14,8 +14,10 @@ public final class EngineTest {
         return new Engine(new int[] {1, 0, 1, 0}, 1, 0);
     }
 
+    @org.junit.Test public void everything() { main(new String[0]); }
+
     public static void main(String[] args) {
-        // Each part is independent, so build.py runs them side by side.
+        // Each part is independent, so they can run side by side.
         java.util.List<Runnable> parts = java.util.List.of(EngineTest::rules, EngineTest::saves,
             () -> games(2, 3000), () -> games(3, 3000), () -> games(4, 3000), EngineTest::strength);
         parts.parallelStream().forEach(Runnable::run);

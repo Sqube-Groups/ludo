@@ -1,4 +1,4 @@
-package app.ludo.offline;
+package com.sqube.ludo;
 
 import java.util.ArrayList;
 import java.util.Arrays;

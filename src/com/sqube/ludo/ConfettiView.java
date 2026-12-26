@@ -1,4 +1,4 @@
-package app.ludo.offline;
+package com.sqube.ludo;
 
 import android.animation.ValueAnimator;
 import android.content.Context;

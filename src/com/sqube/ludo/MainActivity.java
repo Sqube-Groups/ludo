@@ -1,4 +1,4 @@
-package app.ludo.offline;
+package com.sqube.ludo;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -27,7 +27,13 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 
 /** Home, setup, results, settings and rules. The game itself is in GameScreen. */
@@ -39,6 +45,8 @@ public final class MainActivity extends Activity {
     private GameScreen table;
     private Dialog dialog;
     private boolean atHome, foreground;
+    private Object back; // the callback Android 13 and later use instead of onBackPressed
+    private Support earlier, current;
 
     // Choices on the setup screen, kept so "Play again" can reuse them.
     private boolean againstBots;
@@ -72,6 +80,19 @@ public final class MainActivity extends Activity {
             getWindow().setAttributes(p);
         }
         showHome();
+        finishPayment();
+    }
+
+    /** A payment that finished after the app was closed. */
+    private void finishPayment() {
+        earlier = Support.finishEarlier(this, new Support.Listener() {
+            @Override public void onChanged() {}
+            @Override public void onEvent(Support.Event e) {
+                if (e != Support.Event.THANKS) return;
+                Toast.makeText(MainActivity.this, words("s_thanks"), Toast.LENGTH_LONG).show();
+                if (atHome) showHome();
+            }
+        });
     }
 
     @Override public void onWindowFocusChanged(boolean focused) {
@@ -109,20 +130,40 @@ public final class MainActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (dialog != null) dialog.dismiss();
+        if (earlier != null) earlier.close();
+        if (current != null) current.close();
         sfx.release();
         super.onDestroy();
     }
 
+    /** Up to Android 12. Newer versions use catchBack. */
+    @android.annotation.SuppressLint("GestureBackNavigation")
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         if (atHome) super.onBackPressed();
         else showHome(); // A running game is already saved.
     }
 
+    /** Leaves the Back button to Android on the home page, so it can close the app with its own animation. */
+    private void catchBack(boolean wanted) {
+        if (Build.VERSION.SDK_INT < 33 || wanted == (back != null)) return;
+        if (wanted) {
+            OnBackInvokedCallback c = this::showHome;
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, c);
+            back = c;
+        } else {
+            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) back);
+            back = null;
+        }
+    }
+
     private void show(View screen, boolean home) {
+        if (current != null) current.close();
+        current = null;
         if (table != null) table.pause();
         table = null;
         atHome = home;
+        catchBack(!home);
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         View focus = getCurrentFocus();
         if (focus != null) {
@@ -201,6 +242,11 @@ public final class MainActivity extends Activity {
 
     /** Who made the game, shown at the bottom of the home page. */
     private void credits(LinearLayout c, String developer, String contributor) {
+        if (Support.isSupporter(this)) {
+            TextView star = Ui.text(this, "★ " + words("supporter"), 15, Ui.GOLD, false);
+            star.setGravity(Gravity.CENTER);
+            c.addView(star, Ui.wide(this, 8));
+        }
         TextView made = Ui.text(this, developer, 15, Ui.GOLD, true);
         made.setGravity(Gravity.CENTER);
         c.addView(made, Ui.wide(this, 8));
@@ -441,7 +487,70 @@ public final class MainActivity extends Activity {
         b.addView(toggle("Vibration", store.vibrate, v -> store.vibrate = v));
         b.addView(toggle("Fast animations", store.fast, v -> store.fast = v));
         b.addView(toggle("Move automatically when there is one choice", store.autoMove, v -> store.autoMove = v));
+        if (table == null) { // these leave the page, so not in the middle of a game
+            b.addView(leave(words("support"), this::showSupport), Ui.wide(this, 10));
+            b.addView(leave(words("privacy"), this::showPrivacy), Ui.wide(this, 10));
+        }
         open("Settings", b, "Done");
+    }
+
+    /** A row in Settings that closes it and opens something else. */
+    private View leave(String label, Runnable to) {
+        TextView t = Ui.text(this, label, 18, Ui.TEXT, true);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(dp(54));
+        t.setPadding(dp(16), dp(8), dp(16), dp(8));
+        t.setBackground(Ui.box(this, Ui.BACK, 14));
+        Ui.click(t, () -> {
+            dialog.dismiss();
+            root.post(to);
+        });
+        return t;
+    }
+
+    private void showSupport() {
+        LinearLayout c = Ui.column(this);
+        c.addView(bar(words("support"), false));
+        SupportScreen s = new SupportScreen(this, this::words);
+        c.addView(s);
+        show(page(c), false);
+        current = s.support;
+    }
+
+    private void showPrivacy() {
+        LinearLayout b = Ui.column(this);
+        try (InputStream in = getAssets().open("privacy.txt")) {
+            byte[] all = new byte[in.available()];
+            int n = 0;
+            for (int k; n < all.length && (k = in.read(all, n, all.length - n)) > 0; ) n += k;
+            b.addView(Ui.text(this, new String(all, 0, n, StandardCharsets.UTF_8), 16, Ui.TEXT, false));
+        } catch (IOException e) {
+            throw new IllegalStateException("missing privacy text", e);
+        }
+        open(words("privacy"), b, "Done");
+    }
+
+    private String words(String key) {
+        switch (key) {
+            case "support": return "Support Sqube";
+            case "s_why": return "This game is free and has no ads. If you enjoy it, you can send Sqube a small one-time thank-you. It is your choice.";
+            case "s_same": return "You get a small star on the home page. Everything else is the same for everyone.";
+            case "s_note": return "Google Play handles the payment. This is not a charity donation.";
+            case "s_loading": return "Getting amounts from Google Play...";
+            case "s_none": return "This isn't available right now. The game works as usual.";
+            case "retry": return "Try again";
+            case "s_thanks": return "Thank you for your support!";
+            case "s_pending": return "Your payment is waiting for approval. It will finish when Google Play confirms it.";
+            case "s_failed": return "The payment didn't go through. Please try again later.";
+            case "s_cancelled": return "Cancelled. Nothing was charged.";
+            case "supporter": return "Sqube supporter";
+            case "privacy": return "Privacy policy";
+            case "support_small": return "Small";
+            case "support_medium": return "Medium";
+            case "support_large": return "Big";
+            case "support_max": return "Very big";
+            default: throw new IllegalArgumentException(key);
+        }
     }
 
     private View toggle(String label, boolean start, Change change) {

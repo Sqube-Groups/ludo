@@ -1,4 +1,12 @@
 *.apk
+*.aab
 *.idsig
 __pycache__/
 build/
+.gradle/
+local.properties
+*.p12
+*.jks
+*.keystore
+play-store/artifacts/*
+!play-store/artifacts/checksums.sha256
