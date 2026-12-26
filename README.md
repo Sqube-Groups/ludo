@@ -15,7 +15,7 @@ An offline Ludo game for Android 8.0 and newer. It has no ads, accounts or track
 
 ## Install
 
-Download the APK from [Releases](https://github.com/Sqube-Groups/ludo/releases/latest), open it on an Android 8.0 or newer phone, and allow installing from that source when asked.
+Download the APK from [Sqube apps](https://github.com/Sqube-Groups/apps), open it on an Android 8.0 or newer phone, and allow installing from that source when asked.
 
 Or, after building it yourself:
 
