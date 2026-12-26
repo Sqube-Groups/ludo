@@ -1,4 +1,4 @@
-# Ludo 1.5: checklist
+# Ludo 1.5.1: checklist
 
 ## Done
 - [x] Target API 36

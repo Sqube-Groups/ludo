@@ -1,4 +1,4 @@
-# Ludo 1.5: test report
+# Ludo 1.5.1: test report
 
 26 December 2026. Only what was really run is marked PASS or FAIL.
 
@@ -37,3 +37,7 @@ Payments are left out of this version. The payment code is kept for later. With 
 - Take a phone call during a game
 - Play in airplane mode
 - Try a very small and a very large phone
+
+## Version 1.5.1
+
+Only the credits line on the home screen changed. Unit tests, lint and the release checks were run again and passed. Updated from 1.5 to 1.5.1 on a Samsung phone and on the emulator, and the home screen opened without errors.

@@ -1,4 +1,4 @@
-# Ludo 1.5: release readiness
+# Ludo 1.5.1: release readiness
 
 26 December 2026. **The app file is ready for internal testing. It is not ready for production.**
 

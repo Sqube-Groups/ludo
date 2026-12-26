@@ -1,4 +1,4 @@
-# Ludo 1.5
+# Ludo 1.5.1
 
 For the first Google Play release:
 

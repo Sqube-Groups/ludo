@@ -235,13 +235,13 @@ public final class MainActivity extends Activity {
         links.addView(link("How to play", this::showRules), Ui.share(1));
         links.addView(link("Settings", this::showSettings), Ui.share(1));
         c.addView(links, Ui.wide(this, 12));
-        credits(c, "Developed by Sqube Groups", "Contributor: Shreenidhi H D");
+        credits(c, "Developed by Sqube Groups");
         c.addView(Ui.space(this, 1));
         show(page(c), true);
     }
 
     /** Who made the game, shown at the bottom of the home page. */
-    private void credits(LinearLayout c, String developer, String contributor) {
+    private void credits(LinearLayout c, String developer) {
         if (Support.isSupporter(this)) {
             TextView star = Ui.text(this, "★ " + words("supporter"), 15, Ui.GOLD, false);
             star.setGravity(Gravity.CENTER);
@@ -250,9 +250,6 @@ public final class MainActivity extends Activity {
         TextView made = Ui.text(this, developer, 15, Ui.GOLD, true);
         made.setGravity(Gravity.CENTER);
         c.addView(made, Ui.wide(this, 8));
-        TextView by = Ui.text(this, contributor, 14, Ui.SOFT, false);
-        by.setGravity(Gravity.CENTER);
-        c.addView(by, Ui.wide(this, 0));
     }
 
     private TextView link(String label, Runnable action) {

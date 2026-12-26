@@ -53,5 +53,3 @@ The font is Baloo 2, under the SIL Open Font License (`assets/baloo2-OFL.txt`).
 ## Credits
 
 Developed by [Sqube Groups](https://github.com/Sqube-Groups).
-
-Contributor: Shreenidhi H D ([@ShreenidhiHD](https://github.com/ShreenidhiHD))

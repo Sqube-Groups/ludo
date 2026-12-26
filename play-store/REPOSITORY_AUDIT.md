@@ -5,7 +5,7 @@
 | Item | Before | Now |
 |---|---|---|
 | Application ID | app.ludo.offline | com.sqube.ludo (your decision) |
-| Version | 1.4 (5) | 1.5 (6) |
+| Version | 1.4 (5) | 1.5.1 (7) |
 | Minimum / target / compile SDK | 26 / 35 / 35 | 26 / 36 / 36 |
 | Language | Java 17 | Java 17 |
 | Build | own Python script | Android Gradle Plugin 8.13.2, Gradle 8.14.3 |
