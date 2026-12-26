@@ -13,7 +13,7 @@ The app shows the prices that Google Play sends, in each person's currency. No p
 
 ## Set it up in Play Console
 
-1. **Payments profile:** Settings > Payments profile. Add your legal name, address, bank account and tax details. Only you can do this.
+1. **Payments profile:** Settings > Payments profile. Add your legal name, address, bank account and tax details. Only you can do this. **Google then shows your full address on Google Play.** Without payments it shows only your legal name, country and developer email. [Google's page](https://support.google.com/googleplay/android-developer/answer/13628312)
 2. **Upload first:** put `artifacts/release.aab` on Internal testing. Google lets you create products only after a build with the billing permission is uploaded.
 3. **Products:** Monetize with Play > Products > One-time products. Create the four IDs exactly as above. Set the price in India, let Google work out other countries, then look them over. Activate each one.
    - Name: "Small support", "Medium support", "Big support", "Very big support"

@@ -38,7 +38,7 @@
 
 ## Main risks
 
-No high or medium risks found. See POLICY_COMPLIANCE.md for the small ones.
+- **Medium:** Selling anything, also the support payments, makes Google show your full address on Google Play. Decide before you create the payments profile. You can publish without the four products; the support page then says it is not available.
 
 ## Files
 
