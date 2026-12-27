@@ -11,3 +11,5 @@ updates:
     schedule: {interval: weekly}
     cooldown: {default-days: 7}
     groups: {all: {patterns: ["*"]}}
+    # Big jumps need work by hand. Security fixes still come.
+    ignore: [{dependency-name: "*", update-types: ["version-update:semver-major"]}]
