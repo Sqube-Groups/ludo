@@ -1,0 +1,30 @@
+name: Test
+
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+  schedule: [{cron: "17 3 * * 2"}] # finds new holes in dependencies when nobody pushes
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    permissions: {contents: read}
+    uses: Sqube-Groups/.github/.github/workflows/security.yml@b851d7799b02fc18695e6abb2eba956a87ce660a # main
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with: {distribution: temurin, java-version: 17, cache: gradle}
+      # The signing key is not on GitHub, so this release build is unsigned
+      - run: ./gradlew testReleaseUnitTest lintRelease assembleRelease --console=plain
